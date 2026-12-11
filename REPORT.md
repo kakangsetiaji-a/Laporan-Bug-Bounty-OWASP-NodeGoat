@@ -126,4 +126,65 @@
 
 ### 🟡 VULN-05: Weak Password Policy
 
-![Severity Medium]([https://img.shields.io/badge/](https://img.shields.io/badge/)
+![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
+![OWASP A07](https://img.shields.io/badge/OWASP-A07:2021_Auth_Failures-0052CC?style=for-the-badge)
+![CWE-521](https://img.shields.io/badge/CWE-521-555555?style=for-the-badge)
+
+- **Endpoint:** `POST /signup`
+- **Deskripsi:** Formulir pendaftaran akun baru tidak menerapkan kebijakan panjang minimal maupun kompleksitas kata sandi. Pengguna dapat mendaftarkan akun menggunakan kata sandi yang hanya terdiri dari 1 karakter.
+- **Langkah Reproduksi:**
+  1. Buka halaman pendaftaran `http://localhost:4000/signup`.
+  2. Isi formulir pendaftaran dengan username `kakang` dan password sepanjang 1 karakter (`1`), lalu klik **Submit**.
+  3. Sistem menerima pendaftaran tersebut tanpa menolak kata sandi yang terlalu lemah.
+- **Bukti (PoC):**
+  ![Weak Password Policy](assets/poc-5-weak-password.png)
+
+> [!NOTE]
+> **Dampak:** Akun pengguna mudah diretas melalui serangan tebakan kata sandi otomatis (*brute-force* & *dictionary attack*).
+
+> [!TIP]
+> **Rekomendasi Perbaikan:** Terapkan validasi kata sandi minimal 8–12 karakter dengan kombinasi huruf besar, huruf kecil, angka, dan simbol sesuai standar NIST SP 800-63B.
+
+---
+
+### 🟡 VULN-06: Missing HTTP Security Headers & Technology Disclosure
+
+![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
+![OWASP A05](https://img.shields.io/badge/OWASP-A05:2021_Security_Misconfiguration-0052CC?style=for-the-badge)
+![CWE-693](https://img.shields.io/badge/CWE-693-555555?style=for-the-badge)
+
+- **Endpoint:** Seluruh respons HTTP (`GET /login`)
+- **Deskripsi:** Server membocorkan teknologi *backend* melalui header `X-Powered-By: Express` dan tidak menyertakan header keamanan dasar seperti `X-Frame-Options`, `X-Content-Type-Options`, maupun `Content-Security-Policy`, sehingga rentan terhadap serangan **Clickjacking** dan *fingerprinting*.
+- **Langkah Reproduksi:**
+  1. Jalankan perintah `curl -I http://localhost:4000/login` pada terminal.
+  2. Periksa header respons HTTP yang dikembalikan oleh server.
+- **Bukti (PoC):**
+  ![Missing Security Headers](assets/poc-6-misconfig-headers.png)
+
+> [!NOTE]
+> **Dampak:** Mempermudah penyerang mengidentifikasi teknologi server serta membuka celah serangan *Clickjacking* melalui `<iframe>`.
+
+> [!TIP]
+> **Rekomendasi Perbaikan:** Pasang middleware `helmet` (`app.use(helmet())`) pada Express.js untuk menyembunyikan header `X-Powered-By` dan mengaktifkan header keamanan standar.
+
+---
+
+### 🟡 VULN-07: Insecure Session Cookie Configuration
+
+![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
+![OWASP A05](https://img.shields.io/badge/OWASP-A05:2021_Security_Misconfiguration-0052CC?style=for-the-badge)
+![CWE-614](https://img.shields.io/badge/CWE-614-555555?style=for-the-badge)
+
+- **Endpoint:** `Set-Cookie` (`connect.sid`)
+- **Deskripsi:** Cookie sesi autentikasi (`connect.sid`) diterbitkan tanpa atribut `Secure` (`Secure: false`) dan tanpa atribut `SameSite` (`SameSite: ""`), sehingga meningkatkan risiko pembajakan sesi (*Session Hijacking*) pada jaringan non-HTTPS serta penyalahgunaan sesi lintas situs (*CSRF*).
+- **Langkah Reproduksi:**
+  1. Periksa header respons `Set-Cookie` melalui `curl -I http://localhost:4000/login | grep -i "set-cookie"` atau tab **Storage -> Cookies** di *Developer Tools*.
+  2. Terlihat cookie `connect.sid` hanya memiliki flag `HttpOnly` tanpa flag `Secure` maupun `SameSite`.
+- **Bukti (PoC):**
+  ![Insecure Session Cookie](assets/poc-7-insecure-cookie.png)
+
+> [!NOTE]
+> **Dampak:** Cookie sesi rentan disadap pada koneksi tidak terenkripsi dan dikirimkan otomatis dalam serangan lintas situs (*CSRF*).
+
+> [!TIP]
+> **Rekomendasi Perbaikan:** Konfigurasikan opsi cookie pada `express-session` dengan menyertakan `secure: true` (pada lingkungan HTTPS) dan `sameSite: 'strict'`.
