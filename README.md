@@ -163,8 +163,8 @@
 - **Bukti :**
   ![Insecure Session Cookie](assets/poc-7-insecure-cookie.png)
 
-> [NOTE]
+> [!NOTE]
 > **Dampak:** Cookie sesi rentan disadap pada koneksi tidak terenkripsi dan dikirimkan otomatis dalam serangan lintas situs (*CSRF*).
 
-> [TIP]
+> [!TIP]
 > **Rekomendasi Perbaikan:** Konfigurasikan opsi cookie pada `express-session` dengan menyertakan `secure: true` (pada lingkungan HTTPS) dan `sameSite: 'strict'`.
