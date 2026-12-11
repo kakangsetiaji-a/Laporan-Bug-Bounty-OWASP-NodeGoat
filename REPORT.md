@@ -9,7 +9,6 @@
 
 ## 1. Ringkasan Eksekutif
 
-> [!IMPORTANT]
 > Pengujian penetrasi telah dilakukan terhadap aplikasi **OWASP NodeGoat** (berdasarkan standar **OWASP Top 10 (2021)** dan ditemukan **7 kerentanan keamanan** dengan tingkat keparahan mulai dari **Critical** hingga **Medium**.
 
 | ID | Nama Kerentanan | Kategori OWASP Top 10 | CWE | Tingkat Risiko |
