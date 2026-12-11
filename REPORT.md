@@ -28,9 +28,7 @@
 
 ###  VULN-01: NoSQL Injection Authentication Bypass
 
-![Severity Critical](https://img.shields.io/badge/Severity-Critical-8B0000?style=for-the-badge)
-![OWASP A03](https://img.shields.io/badge/OWASP-A03:2021_Injection-0052CC?style=for-the-badge)
-![CWE-943](https://img.shields.io/badge/CWE-943-555555?style=for-the-badge)
+
 
 - **Endpoint:** `POST /login`
 - **Deskripsi:** Endpoint autentikasi memproses body JSON secara langsung ke query MongoDB tanpa melakukan sanitasi tipe data. Penyerang dapat mengirimkan operator query NoSQL (`{"$ne": ""}`) untuk melewati proses verifikasi kredensial tanpa mengetahui username maupun password yang sah.
@@ -53,9 +51,6 @@
 
 ###  VULN-02: Stored Cross-Site Scripting (XSS)
 
-![Severity High](https://img.shields.io/badge/Severity-High-D9534F?style=for-the-badge)
-![OWASP A03](https://img.shields.io/badge/OWASP-A03:2021_Injection-0052CC?style=for-the-badge)
-![CWE-79](https://img.shields.io/badge/CWE-79-555555?style=for-the-badge)
 
 - **Endpoint:** `POST /profile` (`firstName`)
 - **Deskripsi:** Kolom input **First Name** pada halaman profil menyimpan payload HTML/JavaScript ke database tanpa sanitasi, dan merendernya kembali secara langsung tanpa output encoding. Skrip berbahaya tersebut tereksekusi otomatis setiap kali halaman profil atau alokasi pengguna dimuat.
@@ -76,9 +71,7 @@
 
 ###  VULN-03: Insecure Direct Object Reference (IDOR)
 
-![Severity High](https://img.shields.io/badge/Severity-High-D9534F?style=for-the-badge)
-![OWASP A01](https://img.shields.io/badge/OWASP-A01:2021_Broken_Access_Control-0052CC?style=for-the-badge)
-![CWE-639](https://img.shields.io/badge/CWE-639-555555?style=for-the-badge)
+
 
 - **Endpoint:** `GET /allocations/:userId`
 - **Deskripsi:** Endpoint `/allocations/:userId` tidak memverifikasi apakah ID pengguna pada parameter URL sesuai dengan sesi pengguna yang sedang login. Pengguna biasa dapat mengubah angka ID di URL untuk melihat rincian portofolio investasi milik pengguna lain secara tidak sah.
@@ -99,9 +92,7 @@
 
 ###  VULN-04: Unvalidated URL Attribute Injection (Open Redirect) & Broken CSRF
 
-![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
-![OWASP A01](https://img.shields.io/badge/OWASP-A01:2021_Broken_Access_Control-0052CC?style=for-the-badge)
-![CWE-601](https://img.shields.io/badge/CWE-601-555555?style=for-the-badge)
+
 
 - **Endpoint:** `GET /profile`
 - **Deskripsi:** Input pengguna pada kolom **First Name** disisipkan langsung ke atribut `href` tautan eksternal *"Google search this profile by name"* tanpa *URL encoding* maupun validasi domain tujuan. Selain itu, ditemukan `<input type="hidden" name="_csrf" value>` dengan nilai token kosong pada formulir profil.
@@ -122,9 +113,7 @@
 
 ###  VULN-05: Weak Password Policy
 
-![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
-![OWASP A07](https://img.shields.io/badge/OWASP-A07:2021_Auth_Failures-0052CC?style=for-the-badge)
-![CWE-521](https://img.shields.io/badge/CWE-521-555555?style=for-the-badge)
+
 
 - **Endpoint:** `POST /signup`
 - **Deskripsi:** Formulir pendaftaran akun baru tidak menerapkan kebijakan panjang minimal maupun kompleksitas kata sandi. Pengguna dapat mendaftarkan akun menggunakan kata sandi yang hanya terdiri dari 1 karakter.
@@ -145,9 +134,7 @@
 
 ###  VULN-06: Missing HTTP Security Headers & Technology Disclosure
 
-![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
-![OWASP A05](https://img.shields.io/badge/OWASP-A05:2021_Security_Misconfiguration-0052CC?style=for-the-badge)
-![CWE-693](https://img.shields.io/badge/CWE-693-555555?style=for-the-badge)
+
 
 - **Endpoint:** Seluruh respons HTTP (`GET /login`)
 - **Deskripsi:** Server membocorkan teknologi *backend* melalui header `X-Powered-By: Express` dan tidak menyertakan header keamanan dasar seperti `X-Frame-Options`, `X-Content-Type-Options`, maupun `Content-Security-Policy`, sehingga rentan terhadap serangan **Clickjacking** dan *fingerprinting*.
@@ -167,9 +154,7 @@
 
 ###  VULN-07: Insecure Session Cookie Configuration
 
-![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
-![OWASP A05](https://img.shields.io/badge/OWASP-A05:2021_Security_Misconfiguration-0052CC?style=for-the-badge)
-![CWE-614](https://img.shields.io/badge/CWE-614-555555?style=for-the-badge)
+
 
 - **Endpoint:** `Set-Cookie` (`connect.sid`)
 - **Deskripsi:** Cookie sesi autentikasi (`connect.sid`) diterbitkan tanpa atribut `Secure` (`Secure: false`) dan tanpa atribut `SameSite` (`SameSite: ""`), sehingga meningkatkan risiko pembajakan sesi (*Session Hijacking*) pada jaringan non-HTTPS serta penyalahgunaan sesi lintas situs (*CSRF*).
