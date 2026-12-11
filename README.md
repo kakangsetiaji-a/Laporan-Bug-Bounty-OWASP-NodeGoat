@@ -37,7 +37,7 @@
      curl -i -X POST http://localhost:4000/login -H "Content-Type: application/json" -d '{"userName": {"$ne": ""}, "password": {"$ne": ""}}'
      ```
   2. Server merespons dengan status `HTTP/1.1 200 OK` dan menerbitkan cookie sesi `connect.sid` yang sah.
-- **Bukti (PoC):**
+- **Bukti :**
   ![NoSQL Injection Bypass](assets/poc-3-nosql-bypass.png)
 
 > [!CAUTION]
@@ -57,7 +57,7 @@
   1. Login ke aplikasi lalu buka menu **Profile** (`/profile`).
   2. Masukkan payload `<img src=x onerror=alert('XSS')>` pada kolom **First Name**, isi *Bank Routing #* dengan `0198212#`, lalu klik **Submit**.
   3. Browser langsung mengeksekusi kode JavaScript dan memunculkan dialog `XSS`.
-- **Bukti (PoC):**
+- **Bukti :**
   ![Stored XSS](assets/poc-1-xss.png)
 
 > [!WARNING]
@@ -78,7 +78,7 @@
   1. Login menggunakan akun pengguna biasa (`user1`).
   2. Akses menu **Allocations**, lalu ubah parameter ID pada URL menjadi `http://localhost:4000/allocations/2`.
   3. Sistem menampilkan data alokasi aset milik pengguna lain (*Domestic Stocks: 16%, Funds: 12%, Bonds: 72%*).
-- **Bukti (PoC):**
+- **Bukti :**
   ![IDOR](assets/poc-2-idor.png)
 
 > [!WARNING]
@@ -99,7 +99,7 @@
   1. Masukkan string manipulasi parameter URL `Dyralsetiawan&btnI=I'm+Feeling+Lucky&q=site:evil.com` pada kolom **First Name**.
   2. Lakukan *Inspect Element* pada tautan **Google search this profile by name**.
   3. Atribut `href` memuat input tidak tersanitasi secara langsung dan nilai token `_csrf` terlihat kosong.
-- **Bukti (PoC):**
+- **Bukti :**
   ![Unvalidated URL Redirect](assets/poc-4-open-redirect.png)
 
 > [!NOTE]
@@ -120,7 +120,7 @@
   1. Buka halaman pendaftaran `http://localhost:4000/signup`.
   2. Isi formulir pendaftaran dengan username `kakang` dan password sepanjang 1 karakter (`1`), lalu klik **Submit**.
   3. Sistem menerima pendaftaran tersebut tanpa menolak kata sandi yang terlalu lemah.
-- **Bukti (PoC):**
+- **Bukti :**
   ![Weak Password Policy](assets/poc-5-weak-password.png)
 
 > [!NOTE]
@@ -140,7 +140,7 @@
 - **Langkah Reproduksi:**
   1. Jalankan perintah `curl -I http://localhost:4000/login` pada terminal.
   2. Periksa header respons HTTP yang dikembalikan oleh server.
-- **Bukti (PoC):**
+- **Bukti :**
   ![Missing Security Headers](assets/poc-6-misconfig-headers.png)
 
 > [!NOTE]
@@ -160,7 +160,7 @@
 - **Langkah Reproduksi:**
   1. Periksa header respons `Set-Cookie` melalui `curl -I http://localhost:4000/login | grep -i "set-cookie"` atau tab **Storage -> Cookies** di *Developer Tools*.
   2. Terlihat cookie `connect.sid` hanya memiliki flag `HttpOnly` tanpa flag `Secure` maupun `SameSite`.
-- **Bukti (PoC):**
+- **Bukti :**
   ![Insecure Session Cookie](assets/poc-7-insecure-cookie.png)
 
 > [!NOTE]
