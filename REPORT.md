@@ -1,8 +1,4 @@
-# 🛡️ Laporan Bug Bounty — OWASP NodeGoat
-
-![OWASP Top 10](https://img.shields.io/badge/Standard-OWASP_Top_10_2021-blue?style=for-the-badge&logo=owasp)
-![Target](https://img.shields.io/badge/Target-OWASP_NodeGoat-2ea44f?style=for-the-badge&logo=node.js)
-![Findings](https://img.shields.io/badge/Temuan-7_Vulnerabilities-8B0000?style=for-the-badge)
+#  Laporan Bug Bounty — OWASP NodeGoat
 
 - **Target Aplikasi:** OWASP NodeGoat (`http://localhost:4000`)  
 - **Name:** Dyral setiawan  
@@ -11,7 +7,7 @@
 
 ---
 
-## 📊 1. Ringkasan Eksekutif
+## 1. Ringkasan Eksekutif
 
 > [!IMPORTANT]
 > Pengujian penetrasi (*grey-box penetration testing*) telah dilakukan terhadap aplikasi **OWASP NodeGoat** (*RetireEasy Employee Retirement Savings Management*) berdasarkan standar **OWASP Top 10 (2021)** dan ditemukan **7 kerentanan keamanan** dengan tingkat keparahan mulai dari **Critical** hingga **Medium**.
@@ -28,9 +24,9 @@
 
 ---
 
-## 🔍 2. Rincian Temuan & Proof of Concept (PoC)
+##  2. Rincian Temuan & Proof of Concept (PoC)
 
-### 🔴 VULN-01: NoSQL Injection Authentication Bypass
+###  VULN-01: NoSQL Injection Authentication Bypass
 
 ![Severity Critical](https://img.shields.io/badge/Severity-Critical-8B0000?style=for-the-badge)
 ![OWASP A03](https://img.shields.io/badge/OWASP-A03:2021_Injection-0052CC?style=for-the-badge)
@@ -55,7 +51,7 @@
 
 ---
 
-### 🟠 VULN-02: Stored Cross-Site Scripting (XSS)
+###  VULN-02: Stored Cross-Site Scripting (XSS)
 
 ![Severity High](https://img.shields.io/badge/Severity-High-D9534F?style=for-the-badge)
 ![OWASP A03](https://img.shields.io/badge/OWASP-A03:2021_Injection-0052CC?style=for-the-badge)
@@ -78,7 +74,7 @@
 
 ---
 
-### 🟠 VULN-03: Insecure Direct Object Reference (IDOR)
+###  VULN-03: Insecure Direct Object Reference (IDOR)
 
 ![Severity High](https://img.shields.io/badge/Severity-High-D9534F?style=for-the-badge)
 ![OWASP A01](https://img.shields.io/badge/OWASP-A01:2021_Broken_Access_Control-0052CC?style=for-the-badge)
@@ -101,7 +97,7 @@
 
 ---
 
-### 🟡 VULN-04: Unvalidated URL Attribute Injection (Open Redirect) & Broken CSRF
+###  VULN-04: Unvalidated URL Attribute Injection (Open Redirect) & Broken CSRF
 
 ![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
 ![OWASP A01](https://img.shields.io/badge/OWASP-A01:2021_Broken_Access_Control-0052CC?style=for-the-badge)
@@ -124,7 +120,7 @@
 
 ---
 
-### 🟡 VULN-05: Weak Password Policy
+###  VULN-05: Weak Password Policy
 
 ![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
 ![OWASP A07](https://img.shields.io/badge/OWASP-A07:2021_Auth_Failures-0052CC?style=for-the-badge)
@@ -147,7 +143,7 @@
 
 ---
 
-### 🟡 VULN-06: Missing HTTP Security Headers & Technology Disclosure
+###  VULN-06: Missing HTTP Security Headers & Technology Disclosure
 
 ![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
 ![OWASP A05](https://img.shields.io/badge/OWASP-A05:2021_Security_Misconfiguration-0052CC?style=for-the-badge)
@@ -169,7 +165,7 @@
 
 ---
 
-### 🟡 VULN-07: Insecure Session Cookie Configuration
+###  VULN-07: Insecure Session Cookie Configuration
 
 ![Severity Medium](https://img.shields.io/badge/Severity-Medium-F0AD4E?style=for-the-badge)
 ![OWASP A05](https://img.shields.io/badge/OWASP-A05:2021_Security_Misconfiguration-0052CC?style=for-the-badge)
