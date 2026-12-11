@@ -40,7 +40,7 @@
 - **Bukti :**
   ![NoSQL Injection Bypass](assets/poc-3-nosql-bypass.png)
 
-> [!CAUTION]
+> [!WARNING]
 > **Dampak:** Penyerang tanpa autentikasi (*unauthenticated attacker*) dapat mengambil alih seluruh akun pengguna maupun administrator di database.
 
 > [!TIP]
