@@ -28,7 +28,6 @@
 ###  VULN-01: NoSQL Injection Authentication Bypass
 
 
-
 - **Endpoint:** `POST /login`
 - **Deskripsi:** Endpoint autentikasi memproses body JSON secara langsung ke query MongoDB tanpa melakukan sanitasi tipe data. Penyerang dapat mengirimkan operator query NoSQL (`{"$ne": ""}`) untuk melewati proses verifikasi kredensial tanpa mengetahui username maupun password yang sah.
 - **Langkah Reproduksi:**
