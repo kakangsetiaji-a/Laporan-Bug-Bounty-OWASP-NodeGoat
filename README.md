@@ -40,10 +40,10 @@
 - **Bukti :**
   ![NoSQL Injection Bypass](assets/poc-3-nosql-bypass.png)
 
-> [WARNING]
+> [!WARNING]
 > **Dampak:** Penyerang tanpa autentikasi (*unauthenticated attacker*) dapat mengambil alih seluruh akun pengguna maupun administrator di database.
 
-> [TIP]
+> [!TIP]
 > **Rekomendasi Perbaikan:** Validasi tipe data input (`typeof req.body.userName === 'string'`) sebelum diteruskan ke query MongoDB atau gunakan pustaka sanitasi seperti `express-mongo-sanitize`.
 
 ---
@@ -60,10 +60,10 @@
 - **Bukti :**
   ![Stored XSS](assets/poc-1-xss.png)
 
-> [WARNING]
+> [!WARNING]
 > **Dampak:** Skrip JavaScript berbahaya berjalan otomatis di browser korban dan berisiko menyebabkan pembajakan sesi (*session hijacking*) maupun manipulasi tampilan.
 
-> [TIP]
+> [!TIP]
 > **Rekomendasi Perbaikan:** Terapkan *context-aware output encoding* pada template engine serta tambahkan header `Content-Security-Policy` (CSP).
 
 ---
@@ -81,10 +81,10 @@
 - **Bukti :**
   ![IDOR](assets/poc-2-idor.png)
 
-> [WARNING]
+> [!WARNING]
 > **Dampak:** Kebocoran data finansial pribadi milik seluruh pengguna lain hanya dengan mengubah angka ID pada parameter URL.
 
-> [TIP]
+> [!TIP]
 > **Rekomendasi Perbaikan:** Ambil identitas pengguna secara eksklusif dari objek sesi server (`req.session.userId`), bukan dari parameter URL yang dapat dimodifikasi klien.
 
 ---
@@ -102,10 +102,10 @@
 - **Bukti :**
   ![Unvalidated URL Redirect](assets/poc-4-open-redirect.png)
 
-> [NOTE]
+> [!NOTE]
 > **Dampak:** Penyerang dapat memanipulasi parameter tautan eksternal untuk mengarahkan pengguna ke situs berbahaya dan memanfaatkan ketiadaan token CSRF.
 
-> [TIP]
+> [!TIP]
 > **Rekomendasi Perbaikan:** Lakukan encoding URL menggunakan `encodeURIComponent()`, tambahkan `rel="noopener noreferrer"`, serta pastikan middleware CSRF aktif menghasilkan token acak yang valid.
 
 ---
@@ -123,10 +123,10 @@
 - **Bukti :**
   ![Weak Password Policy](assets/poc-5-weak-password.png)
 
-> [NOTE]
+> [!NOTE]
 > **Dampak:** Akun pengguna mudah diretas melalui serangan tebakan kata sandi otomatis (*brute-force* & *dictionary attack*).
 
-> [TIP]
+> [!TIP]
 > **Rekomendasi Perbaikan:** Terapkan validasi kata sandi minimal 8–12 karakter dengan kombinasi huruf besar, huruf kecil, angka, dan simbol sesuai standar NIST SP 800-63B.
 
 ---
@@ -143,10 +143,10 @@
 - **Bukti :**
   ![Missing Security Headers](assets/poc-6-misconfig-headers.png)
 
-> [NOTE]
+> [!NOTE]
 > **Dampak:** Mempermudah penyerang mengidentifikasi teknologi server serta membuka celah serangan *Clickjacking* melalui `<iframe>`.
 
-> [TIP]
+> [!TIP]
 > **Rekomendasi Perbaikan:** Pasang middleware `helmet` (`app.use(helmet())`) pada Express.js untuk menyembunyikan header `X-Powered-By` dan mengaktifkan header keamanan standar.
 
 ---
